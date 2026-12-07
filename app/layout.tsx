@@ -2,6 +2,7 @@ import type React from "react"
 import "@/app/globals.css" 
 import { ThemeProvider } from "@/components/theme-provider"
 import SiteChrome from "@/components/site-chrome"
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata = {
   title: "Daniel Dzurevych | Computer Engineer",
@@ -21,6 +22,7 @@ export default function RootLayout({
           <SiteChrome />
           {children}
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )
