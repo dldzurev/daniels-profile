@@ -1,6 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion"
 import { ArrowDownRight, Command, FileText, Search, X } from "lucide-react"
 import { ModeToggle } from "@/components/mode-toggle"
@@ -59,6 +61,7 @@ function CursorFollower() {
 }
 
 export default function SiteChrome() {
+  const pathname = usePathname()
   const [activeSection, setActiveSection] = useState("experience")
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -107,7 +110,7 @@ export default function SiteChrome() {
       window.removeEventListener("resize", updateProgress)
       window.removeEventListener("keydown", handleKeyDown)
     }
-  }, [])
+  }, [pathname])
 
   useEffect(() => {
     document.body.style.overflow = paletteOpen ? "hidden" : ""
@@ -133,17 +136,16 @@ export default function SiteChrome() {
 
       <header className="pointer-events-none fixed inset-x-0 top-4 z-50 px-3 sm:top-5 sm:px-5">
         <div className="pointer-events-auto mx-auto flex h-14 max-w-6xl items-center gap-2 rounded-2xl border border-border/85 bg-background/80 px-2.5 shadow-[0_10px_40px_hsl(40_10%_10%/0.08)] backdrop-blur-2xl dark:shadow-[0_12px_50px_hsl(0_0%_0%/0.32)]">
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          <Link
+            href="/"
             className="group flex h-9 items-center gap-2 rounded-xl px-2.5 text-sm font-semibold transition-colors hover:bg-muted"
-            aria-label="Back to top"
+            aria-label="Daniel — home"
           >
             <span className="flex h-6 w-6 items-center justify-center rounded-md bg-foreground text-[10px] font-bold text-background transition-transform group-hover:rotate-3">
               DD
             </span>
             <span className="hidden sm:inline">Daniel</span>
-          </button>
+          </Link>
 
           <div className="mx-1 hidden h-5 w-px bg-border lg:block" />
 
@@ -154,11 +156,11 @@ export default function SiteChrome() {
                 type="button"
                 onClick={() => navigateTo(id)}
                 className={`relative rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
-                  activeSection === id ? "text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  pathname === "/" && activeSection === id ? "text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 {label}
-                {activeSection === id && (
+                {pathname === "/" && activeSection === id && (
                   <motion.span
                     layoutId="active-nav"
                     className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-primary"
@@ -170,6 +172,7 @@ export default function SiteChrome() {
           </nav>
 
           <div className="ml-auto flex items-center gap-1.5">
+            <Link href="/blog" aria-current={pathname.startsWith("/blog") ? "page" : undefined} className="flex h-9 items-center rounded-xl border border-border bg-card/75 px-3 text-xs font-medium transition-colors hover:bg-muted aria-[current=page]:text-primary">Blog</Link>
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
@@ -232,6 +235,7 @@ export default function SiteChrome() {
                 <p className="px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                   Pages
                 </p>
+                <Link href="/blog" onClick={() => setPaletteOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-medium hover:bg-muted">Blog</Link>
                 {sections.map(({ id, label, number }) => (
                   <button
                     key={id}
